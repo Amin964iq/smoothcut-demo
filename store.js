@@ -2,7 +2,7 @@
    Demo build: content and orders live in this browser's localStorage.
    Production swap: replace load/save/orders/addOrder/setOrders with API calls; nothing else changes. */
 (function () {
-  const KEY = "smoothcut.content.v3";
+  const KEY = "smoothcut.content.v4";
   const OKEY = "smoothcut.orders.v2";
 
   const DEFAULTS = {
@@ -26,7 +26,7 @@
         "بوكس مغناطيسي مبطن بالمخمل ويا كيس هدية"
       ],
       description: "صُنعت SMOOTHCUT من فولاذ ألماني 1.4116 مقاوم للصدأ، بصلابة 56 HRC، حتى تجمع بين حدّة تدوم وسهولة بالعناية. نصلها بطول 7 إنش، وبتصميم السانتوكو الياباني، يعني سكينة وحدة تقص وتشرح وتفرم بنفس الدقة.\n\nعلى جانبي النصل فتحات Granton تمنع الشرايح من اللزگ، فيمشي التقطيع ناعم من أول حركة لآخرها. وبوزن 227 غرام، تحسها ثابتة بإيدك بدون ما تتعبك، ومقبضها المصمم بعناية يخلي كل مسكة مريحة.\n\nاجتازت SMOOTHCUT فحص المعيار الألماني LFGB لسلامة ملامسة الطعام، وتوصلك ببوكس فاخر مبطن بالمخمل ويا كيس هدية. فهي جاهزة لمطبخك، أو لشخص يستاهل.",
-      images: ["img/p1.jpg", "img/p2.jpg", "img/p3.jpg", "img/p4.jpg", "img/p5.jpg"]
+      images: ["img/p1.jpg", "img/demo-video.mp4", "img/p2.jpg", "img/p3.jpg", "img/p4.jpg", "img/p5.jpg"]
     },
     urgency: {
       showViewers: true,

@@ -38,7 +38,11 @@ header .logo{height:30px;width:auto}
 .prod .wrap{display:grid;gap:26px}
 @media(min-width:900px){.prod .wrap{grid-template-columns:1.05fr 1fr;align-items:start;gap:48px}.gal{position:sticky;top:86px}}
 .gal-main{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:1/1;border:1px solid var(--line)}
-.gal-main img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.gal-main img,.gal-main video,.gal-main iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+#mainBox{width:100%;height:100%;transition:opacity .25s}
+.thumbs button{position:relative}
+.thumbs video,.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.25);color:#fff;font-size:18px;pointer-events:none}
 .gal-main .badge{position:absolute;top:14px;right:14px;background:var(--hot);color:#fff;font-weight:700;font-size:13px;padding:5px 11px;border-radius:999px}
 .thumbs{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:8px;margin-top:10px}
 .thumbs button{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:#000;cursor:pointer;padding:0}
@@ -192,7 +196,7 @@ footer img{height:26px;margin:0 auto 12px;opacity:.85}
   <div class="wrap">
     <div class="gal rv">
       <div class="gal-main">
-        <img id="mainImg" alt="">
+        <div id="mainBox"></div>
         <span class="badge" id="saveBadge"></span>
       </div>
       <div class="thumbs" id="thumbs"></div>
@@ -347,17 +351,31 @@ footer img{height:26px;margin:0 auto 12px;opacity:.85}
 
   $("#demoBar").hidden = !D.site.demoBanner;
 
-  // gallery
+  // gallery (photos + videos: uploaded file, .mp4 link, or YouTube link)
   const imgs = (P.images || []).filter(Boolean);
-  const main = $("#mainImg");
-  main.src = imgs[0] || ""; main.alt = P.name;
+  const box = $("#mainBox");
+  const ytId = s => (String(s).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/) || [])[1];
+  const isVid = s => /^data:video\//.test(s) || /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(s);
+  const view = s => {
+    const y = ytId(s);
+    if (y) return `<iframe src="https://www.youtube.com/embed/${y}?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(P.name)}"></iframe>`;
+    if (isVid(s)) return `<video src="${esc(s)}" autoplay muted loop playsinline controls preload="metadata"></video>`;
+    return `<img src="${esc(s)}" alt="${esc(P.name)}">`;
+  };
+  const thumb = s => {
+    const y = ytId(s);
+    if (y) return `<img src="https://img.youtube.com/vi/${y}/hqdefault.jpg" alt=""><span class="play">▶</span>`;
+    if (isVid(s)) return `<video src="${esc(s)}#t=0.5" muted playsinline preload="metadata"></video><span class="play">▶</span>`;
+    return `<img src="${esc(s)}" alt="">`;
+  };
+  box.innerHTML = imgs[0] ? view(imgs[0]) : "";
   $("#thumbs").style.setProperty("--n", Math.min(6, Math.max(4, imgs.length)));
   $("#thumbs").innerHTML = imgs.length > 1 ? imgs.map((src, i) =>
-    `<button class="${i ? "" : "on"}" data-i="${i}"><img src="${esc(src)}" alt=""></button>`).join("") : "";
+    `<button class="${i ? "" : "on"}" data-i="${i}" aria-label="عرض ${i + 1}">${thumb(src)}</button>`).join("") : "";
   $("#thumbs").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     document.querySelectorAll("#thumbs button").forEach(x => x.classList.toggle("on", x === b));
-    main.style.opacity = 0; setTimeout(() => { main.src = imgs[b.dataset.i]; main.style.opacity = 1; }, 180);
+    box.style.opacity = 0; setTimeout(() => { box.innerHTML = view(imgs[b.dataset.i]); box.style.opacity = 1; }, 180);
   });
 
   // product text
