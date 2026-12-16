@@ -91,7 +91,21 @@ h2{font-weight:800;font-size:clamp(24px,5.4vw,34px);line-height:1.3;margin-top:6
 .chefs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:0 -20px;padding-inline:20px;scrollbar-width:none}
 .chefs::-webkit-scrollbar{display:none}
 .chef{flex:0 0 74%;max-width:290px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-@media(min-width:900px){.chefs{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible;margin:0;padding:0}.chef{max-width:none}}
+@media(min-width:900px){.chefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));overflow:visible;margin:0;padding:0}.chef{max-width:none}}
+.revs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:0 -20px;padding-inline:20px;scrollbar-width:none}
+.revs::-webkit-scrollbar{display:none}
+.rev{flex:0 0 82%;max-width:330px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px}
+.rev .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rev h3{font-size:16px;font-weight:700}
+.rev .st{color:#fbbf24;letter-spacing:1px;font-size:14px;white-space:nowrap}
+.rev .st i{color:#3f3f46;font-style:normal}
+.rev p{color:#d4d4d8;font-size:14.5px;line-height:1.8;flex:1}
+.rev .who{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--mut)}
+.rev .who b{color:var(--tx);font-weight:600}
+.rev .tag{font-size:11px;border:1px solid #52525b;border-radius:99px;padding:1px 8px;color:var(--mut)}
+.rev-sum{margin-top:8px;color:var(--mut);font-size:14px}
+.rev-sum b{color:#fbbf24}
+@media(min-width:900px){.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));overflow:visible;margin:0;padding:0}.rev{max-width:none}}
 .chef .ph{aspect-ratio:1/1;background:#000;position:relative}
 .chef .ph img{width:100%;height:100%;object-fit:cover}
 .chef .ph::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,var(--card))}
@@ -220,6 +234,17 @@ footer img{height:26px;margin:0 auto 12px;opacity:.85}
       <h2 id="chefTitle"></h2>
     </div>
     <div class="chefs rv" id="chefList"></div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div class="eyebrow" id="revEyebrow"></div>
+      <h2 id="revTitle"></h2>
+      <div class="rev-sum" id="revSum"></div>
+    </div>
+    <div class="revs rv" id="revList"></div>
   </div>
 </section>
 
@@ -384,6 +409,24 @@ footer img{height:26px;margin:0 auto 12px;opacity:.85}
     <div class="chef">
       <div class="ph">${c.photo ? `<img src="${esc(c.photo)}" alt="${esc(c.name)}" loading="lazy">` : ""}</div>
       <div class="body"><h3>${esc(c.name)}</h3><div class="role">${esc(c.role)}</div>${c.quote ? `<q>${esc(c.quote)}</q>` : ""}</div>
+    </div>`).join("");
+
+  // reviews
+  const R = D.reviews || { show: false, items: [] };
+  const revs = (R.items || []).filter(r => r.text || r.title);
+  $("#reviews").hidden = !R.show || !revs.length;
+  $("#revEyebrow").textContent = R.eyebrow || "";
+  $("#revTitle").textContent = R.title || "";
+  const starStr = n => { n = Math.max(0, Math.min(5, Math.round(+n || 0))); return "★".repeat(n) + `<i>${"★".repeat(5 - n)}</i>`; };
+  if (revs.length) {
+    const avg = revs.reduce((s, r) => s + (+r.stars || 0), 0) / revs.length;
+    $("#revSum").innerHTML = `<b>★ ${avg.toFixed(1)}</b> · ${fmt(revs.length)} آراء`;
+  }
+  $("#revList").innerHTML = revs.map(r => `
+    <div class="rev">
+      <div class="top"><h3>${esc(r.title || "")}</h3><span class="st">${starStr(r.stars)}</span></div>
+      <p>${esc(r.text || "")}</p>
+      <div class="who"><span><b>${esc(r.name || "")}</b>${r.gov ? ` · ${esc(r.gov)}` : ""}</span>${D.site.demoBanner ? `<span class="tag">مثال</span>` : ""}</div>
     </div>`).join("");
 
   // specs + faq

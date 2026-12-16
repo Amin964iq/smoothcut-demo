@@ -207,12 +207,13 @@ h2{font-size:22px;font-weight:700}
     product: '<path d="M3 21L14 10"/><path d="M14 10l6-6 1 4-5 5z"/>',
     urgency: '<path d="M12 8v5l3 2"/><circle cx="12" cy="13" r="8"/><path d="M9 2h6"/>',
     chefs: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+    reviews: '<path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.2 6.6 19.2l1.3-6-4.5-4 6-.6z"/>',
     specs: '<path d="M4 6h16M4 12h16M4 18h10"/>',
     settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>',
     up: '<path d="M12 19V5M5 12l7-7 7 7"/>', down: '<path d="M12 5v14M5 12l7 7 7-7"/>', del: '<path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/>'
   };
   const ic = k => `<svg viewBox="0 0 24 24">${I[k]}</svg>`;
-  const TABS = [["home", "الرئيسية"], ["orders", "الطلبات"], ["product", "المنتج"], ["urgency", "العدّادات"], ["chefs", "الشيفات"], ["specs", "المواصفات"], ["settings", "الإعدادات"]];
+  const TABS = [["home", "الرئيسية"], ["orders", "الطلبات"], ["product", "المنتج"], ["urgency", "العدّادات"], ["chefs", "الشيفات"], ["reviews", "الآراء"], ["specs", "التفاصيل"], ["settings", "الضبط"]];
 
   // field builders (bind via data-p)
   const txt = (p, label, o = {}) => `<label class="f"><span>${label}</span>${o.area
@@ -355,6 +356,20 @@ h2{font-size:22px;font-weight:700}
       <button class="add" data-add="chefs.items">＋ إضافة شيف</button>`;
   };
 
+  V.reviews = () => {
+    const R = D.reviews;
+    return `<div class="head"><div><h2>آراء الزبائن</h2><div class="sub">البطاقات اللي تبين تحت الشيفات</div></div></div>
+      <div class="card">
+        ${tog("reviews.show", "إظهار قسم الآراء")}
+        <div style="margin-top:12px">${txt("reviews.eyebrow", "العنوان الصغير")}${txt("reviews.title", "عنوان القسم")}</div>
+      </div>
+      ${R.items.map((r, i) => `<div class="li">${listBar("reviews.items", i, R.items.length, `رأي ${i + 1}`)}
+        <div class="grid2">${txt(`reviews.items.${i}.name`, "اسم الزبون")}${txt(`reviews.items.${i}.gov`, "المحافظة")}</div>
+        <div class="grid2">${txt(`reviews.items.${i}.title`, "عنوان الرأي")}${txt(`reviews.items.${i}.stars`, "النجوم (1-5)", { num: 1, min: 1, max: 5 })}</div>
+        ${txt(`reviews.items.${i}.text`, "نص الرأي", { area: 1 })}</div>`).join("")}
+      <button class="add" data-add="reviews.items">＋ إضافة رأي</button>`;
+  };
+
   V.specs = () => `<div class="head"><div><h2>المواصفات والأسئلة</h2></div></div>
     <div class="card"><h3>المواصفات</h3>
       ${D.specs.map((s, i) => `<div class="li">${listBar("specs", i, D.specs.length, `سطر ${i + 1}`)}<div class="grid2">${txt(`specs.${i}.k`, "العنوان")}${txt(`specs.${i}.v`, "القيمة")}</div></div>`).join("")}
@@ -401,7 +416,7 @@ h2{font-size:22px;font-weight:700}
     }
     if (t.dataset.add) {
       const p = t.dataset.add, arr = get(p);
-      arr.push(p === "chefs.items" ? { name: "", role: "", quote: "", photo: "" } : p === "specs" ? { k: "", v: "" } : p === "faq" ? { q: "", a: "" } : "");
+      arr.push(p === "reviews.items" ? { name: "", gov: "", stars: 5, title: "", text: "" } : p === "chefs.items" ? { name: "", role: "", quote: "", photo: "" } : p === "specs" ? { k: "", v: "" } : p === "faq" ? { q: "", a: "" } : "");
       markDirty(); render(); return;
     }
     if (t.dataset.rm) { if (!confirm("متأكد تحذفه؟")) return; get(t.dataset.rm).splice(+t.dataset.i, 1); markDirty(); render(); return; }
