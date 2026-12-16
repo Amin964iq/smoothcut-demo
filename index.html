@@ -77,6 +77,8 @@ h1{font-weight:800;font-size:clamp(28px,6.6vw,44px);line-height:1.25}
 .price .btn{margin-top:16px}
 .soldout{margin-top:16px;text-align:center;padding:14px;border-radius:14px;background:#26262b;color:var(--mut);font-weight:600}
 
+.desc{color:#d4d4d8;font-size:15.5px;line-height:1.95;margin-bottom:22px}
+.desc p+p{margin-top:12px}
 .feats{list-style:none;margin-top:20px;display:grid;gap:10px}
 .feats li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
 .feats li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border-radius:50%;background:#fafafa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d0e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
@@ -254,6 +256,7 @@ footer img{height:26px;margin:0 auto 12px;opacity:.85}
       <div class="eyebrow">المواصفات</div>
       <h2>كل تفصيلة محسوبة</h2>
     </div>
+    <div class="desc rv" id="pDesc"></div>
     <div class="specs rv" id="specList"></div>
   </div>
 </section>
@@ -408,7 +411,7 @@ footer img{height:26px;margin:0 auto 12px;opacity:.85}
   $("#chefList").innerHTML = C.items.map(c => `
     <div class="chef">
       <div class="ph">${c.photo ? `<img src="${esc(c.photo)}" alt="${esc(c.name)}" loading="lazy">` : ""}</div>
-      <div class="body"><h3>${esc(c.name)}</h3><div class="role">${esc(c.role)}</div>${c.quote ? `<q>${esc(c.quote)}</q>` : ""}</div>
+      <div class="body"><h3>${esc(c.name)}</h3>${c.role ? `<div class="role">${esc(c.role)}</div>` : ""}${c.quote ? `<q>${esc(c.quote)}</q>` : ""}</div>
     </div>`).join("");
 
   // reviews
@@ -430,7 +433,9 @@ footer img{height:26px;margin:0 auto 12px;opacity:.85}
     </div>`).join("");
 
   // specs + faq
-  $("#specs").hidden = !D.specs.length;
+  const desc = String(P.description || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+  $("#pDesc").innerHTML = desc.map(x => `<p>${esc(x)}</p>`).join(""); $("#pDesc").hidden = !desc.length;
+  $("#specs").hidden = !D.specs.length && !desc.length;
   $("#specList").innerHTML = D.specs.map(s => `<div class="row"><span class="k">${esc(s.k)}</span><span class="v">${esc(s.v)}</span></div>`).join("");
   $("#faqSec").hidden = !D.faq.length;
   $("#faqList").innerHTML = D.faq.map(f => `<details class="rv"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");

@@ -352,7 +352,7 @@ h2{font-size:22px;font-weight:700}
       </div>
       ${C.items.map((c, i) => `<div class="li">${listBar("chefs.items", i, C.items.length, `شيف ${i + 1}`)}
         <div class="chef"><div class="ph">${c.photo ? `<img src="${esc(c.photo)}" alt="">` : ""}<label>تغيير الصورة<input type="file" accept="image/*" data-chefimg="${i}"></label></div>
-        <div>${txt(`chefs.items.${i}.name`, "الاسم")}${txt(`chefs.items.${i}.role`, "المهنة")}${txt(`chefs.items.${i}.quote`, "رأيه (اختياري)", { area: 1 })}</div></div></div>`).join("")}
+        <div>${txt(`chefs.items.${i}.name`, "الاسم")}${txt(`chefs.items.${i}.role`, "المهنة (اختياري)")}${txt(`chefs.items.${i}.quote`, "رأيه (اختياري)", { area: 1 })}</div></div></div>`).join("")}
       <button class="add" data-add="chefs.items">＋ إضافة شيف</button>`;
   };
 
@@ -371,6 +371,9 @@ h2{font-size:22px;font-weight:700}
   };
 
   V.specs = () => `<div class="head"><div><h2>المواصفات والأسئلة</h2></div></div>
+    <div class="card"><h3>وصف المنتج</h3>
+      ${txt("product.description", "النص", { area: 1, help: "سطر فارغ بين الفقرات" })}
+    </div>
     <div class="card"><h3>المواصفات</h3>
       ${D.specs.map((s, i) => `<div class="li">${listBar("specs", i, D.specs.length, `سطر ${i + 1}`)}<div class="grid2">${txt(`specs.${i}.k`, "العنوان")}${txt(`specs.${i}.v`, "القيمة")}</div></div>`).join("")}
       <button class="add" data-add="specs">＋ إضافة سطر</button>
