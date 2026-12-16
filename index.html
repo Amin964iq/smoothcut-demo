@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SMOOTHCUT by LAREMA</title>
+<meta name="description" content="سكينة SMOOTHCUT من لاريما. اطلبها هسه والدفع عند الاستلام.">
+<meta name="theme-color" content="#0d0d0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* =========================================================
+   الإعدادات — غيّر هنا بس، والصفحة كلها تتحدث
+   ========================================================= */
+const CONFIG = {
+  productName: "سكينة الشيف SMOOTHCUT",
+  tagline: "قطع ناعم من أول مرة… وتبقى حادة.",
+  price: 45000,            // السعر الحالي (د.ع)
+  oldPrice: 60000,         // السعر قبل الخصم — خليه 0 إذا ماكو خصم
+  rating: 4.9,             // التقييم
+  reviewsCount: 0,         // عدد التقييمات — 0 = ما ينعرض
+  stockLeft: 7,            // متبقي كم قطعة
+  stockTotal: 40,          // للشريط فقط
+  viewersMin: 9,           // "يتفرجون هسه" — أقل رقم
+  viewersMax: 16,          // أعلى رقم (لا تعبر 30)
+  whatsapp: "9647700000000", // رقم الواتساب بدون + ولا أصفار بالبداية
+  delivery: "التوصيل لكل المحافظات · الدفع عند الاستلام",
+  maxQty: 5
+};
+</script>
+<style>
+:root{
+  --bg:#0d0d0e; --bg2:#141416; --card:#18181b; --line:#26262b;
+  --tx:#f4f4f5; --mut:#a1a1aa; --dim:#71717a;
+  --steel:linear-gradient(135deg,#fafafa 0%,#c9ccd2 45%,#f4f4f5 60%,#9ea3ab 100%);
+  --hot:#ff5a36; --gold:#f5b942; --ok:#34d399;
+  --r:18px;
+  --fa:"Alexandria",system-ui,sans-serif;
+  --fb:"Alexandria",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:var(--fb);font-size:15.5px;font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.en{font-family:"Alexandria",sans-serif;direction:ltr;unicode-bidi:isolate}
+
+/* demo strip */
+.demo{background:#1d1d21;color:var(--mut);font-size:12.5px;text-align:center;padding:6px 12px;border-bottom:1px solid var(--line)}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(13,13,14,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+header .logo{height:30px;width:auto}
+.hd-wa{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--tx);text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.hd-wa svg{width:16px;height:16px;fill:#25d366}
+
+/* hero / product */
+.prod{padding:22px 0 10px}
+.prod .wrap{display:grid;gap:26px}
+@media(min-width:900px){.prod .wrap{grid-template-columns:1.05fr 1fr;align-items:start;gap:48px}.gal{position:sticky;top:86px}}
+.gal-main{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:1/1;border:1px solid var(--line)}
+.gal-main img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease,object-position .5s}
+.gal-main .badge{position:absolute;top:14px;right:14px;background:var(--hot);color:#fff;font-weight:700;font-size:13px;padding:5px 11px;border-radius:999px;font-family:var(--fa)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.thumbs button{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:#000;cursor:pointer;padding:0}
+.thumbs button.on{border-color:#e4e4e7}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.chip.hot{color:#ffb4a3;border-color:rgba(255,90,54,.35);background:rgba(255,90,54,.08)}
+#viewers{display:inline-block;min-width:1.2em;text-align:center;font-family:var(--fa);transition:opacity .25s}
+
+h1{font-family:var(--fa);font-weight:800;font-size:clamp(28px,6.6vw,44px);line-height:1.25;letter-spacing:0}
+.tag{color:var(--mut);font-size:17px;margin-top:6px}
+.stars{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--mut)}
+.stars .s{color:var(--gold);letter-spacing:2px;font-size:17px}
+.stars b{color:var(--tx);font-family:var(--fa)}
+
+.price{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.now{font-family:var(--fa);font-weight:800;font-size:34px;background:var(--steel);-webkit-background-clip:text;background-clip:text;color:transparent}
+.now small{font-size:16px;font-weight:600}
+.old{color:var(--dim);text-decoration:line-through;font-size:17px}
+.save{background:rgba(52,211,153,.12);color:var(--ok);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+.stock{margin-top:14px}
+.stock-t{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.stock-t span:first-child{color:#ffb4a3}
+.bar{height:7px;border-radius:9px;background:#26262b;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--hot),#ff9a5a);margin-right:auto}
+.deliv{margin-top:12px;font-size:13.5px;color:var(--mut);display:flex;align-items:center;gap:8px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;cursor:pointer;border-radius:14px;padding:16px 20px;font-family:var(--fa);font-weight:700;font-size:18px;text-decoration:none;transition:transform .15s ease,box-shadow .2s}
+.btn:active{transform:scale(.98)}
+.btn-main{background:#fafafa;color:#0d0d0e;box-shadow:0 10px 30px -10px rgba(255,255,255,.35)}
+.btn-main:hover{box-shadow:0 14px 40px -10px rgba(255,255,255,.5)}
+.price .btn{margin-top:16px}
+
+.feats{list-style:none;margin-top:20px;display:grid;gap:10px}
+.feats li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+.feats li::before{content:"";flex:none;width:20px;height:20px;margin-top:4px;border-radius:50%;background:#fafafa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0d0e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* sections */
+section{padding:56px 0}
+.sec-h{margin-bottom:22px}
+.eyebrow{font-family:var(--fa);font-size:13px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--steel)}
+h2{font-family:var(--fa);font-weight:800;font-size:clamp(24px,5.4vw,34px);line-height:1.3;margin-top:6px}
+.note{font-size:12px;color:var(--dim);margin-top:6px}
+
+/* slash divider */
+.slash{height:1px;background:linear-gradient(90deg,transparent,#3f3f46,transparent);transform:skewY(-2deg)}
+
+/* chefs */
+.chefs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:0 -20px;padding-inline:20px;scrollbar-width:none}
+.chefs::-webkit-scrollbar{display:none}
+.chef{flex:0 0 78%;max-width:300px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media(min-width:900px){.chefs{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible;margin:0;padding:0}.chef{max-width:none}}
+.av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-family:var(--fa);font-weight:800;font-size:24px;color:#0d0d0e;background:var(--steel);position:relative}
+.av::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid #3f3f46}
+.chef h3{font-family:var(--fa);font-size:17px;font-weight:700;margin-top:14px}
+.chef .role{color:var(--mut);font-size:14px}
+.chef q{display:block;margin-top:12px;font-size:14.5px;color:#d4d4d8;quotes:"«" "»"}
+.chef .ph{margin-top:12px;font-size:11.5px;color:var(--dim)}
+
+/* specs */
+.specs{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.specs .row{display:flex;justify-content:space-between;gap:16px;padding:15px 18px;border-bottom:1px solid var(--line);font-size:15px}
+.specs .row:last-child{border-bottom:0}
+.specs .k{color:var(--mut)}
+.specs .v{font-weight:600;text-align:left}
+.why{display:grid;gap:12px;margin-top:16px}
+@media(min-width:700px){.why{grid-template-columns:repeat(3,1fr)}}
+.why div{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.why b{font-family:var(--fa);font-size:16px;display:block}
+.why span{font-size:14px;color:var(--mut)}
+.why svg{width:28px;height:28px;margin-bottom:10px;stroke:#e4e4e7}
+
+/* order form */
+#order{background:radial-gradient(120% 70% at 50% 0%,#1b1b1f 0%,var(--bg) 70%)}
+.form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;max-width:560px;margin:0 auto}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;background:#0f0f11;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;outline:none;transition:border-color .2s}
+.field textarea{resize:vertical;min-height:76px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#a1a1aa}
+.field.err input,.field.err select,.field.err textarea{border-color:var(--hot)}
+.field .msg{display:none;color:#ff8a70;font-size:12.5px;margin-top:5px}
+.field.err .msg{display:block}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 12px center;background-size:18px;padding-left:40px}
+.qty-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 16px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.qty button{width:44px;height:44px;background:#0f0f11;border:0;font-size:20px;cursor:pointer}
+.qty output{width:44px;text-align:center;font-family:var(--fa);font-weight:700}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #3f3f46;padding-top:14px;margin-bottom:16px}
+.total b{font-family:var(--fa);font-size:24px}
+.assure{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:14px;font-size:13px;color:var(--mut)}
+.done{display:none;text-align:center;padding:16px 0}
+.done.show{display:block}
+.done .ic{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:rgba(52,211,153,.12)}
+.done .ic svg{width:30px;height:30px;stroke:var(--ok)}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:20px;color:var(--mut);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);font-size:15px;padding-bottom:14px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 110px;text-align:center;color:var(--dim);font-size:13px}
+footer img{height:26px;margin:0 auto 12px;opacity:.85}
+
+/* floating whatsapp */
+.fab{position:fixed;left:16px;bottom:92px;z-index:50;display:flex;align-items:center;gap:8px;background:#25d366;color:#06240f;text-decoration:none;font-weight:700;font-size:13px;padding:10px 14px 10px 12px;border-radius:999px;box-shadow:0 8px 24px -6px rgba(37,211,102,.5)}
+.fab svg{width:20px;height:20px;fill:#06240f}
+@media(min-width:900px){.fab{bottom:24px}}
+
+/* sticky buy bar (mobile) */
+.buybar{position:fixed;inset:auto 0 0 0;z-index:45;background:rgba(13,13,14,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;transform:translateY(110%);transition:transform .3s ease}
+.buybar.show{transform:none}
+.buybar .p{flex:none;line-height:1.2}
+.buybar .p b{font-family:var(--fa);font-size:19px;display:block}
+.buybar .p span{font-size:12px;color:#ffb4a3}
+.buybar .btn{padding:13px 16px;font-size:16px}
+@media(min-width:900px){.buybar{display:none}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.chip .dot{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="demo">نسخة تجريبية للعرض · الصور والأسعار والأسماء مؤقتة لحد ما توصل الحقيقية</div>
+
+<header>
+  <div class="wrap">
+    <img class="logo" src="img/logo-white.png" alt="SMOOTHCUT by LAREMA">
+    <a class="hd-wa js-wa" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+      للاستفسار
+    </a>
+  </div>
+</header>
+
+<!-- ================= PRODUCT ================= -->
+<div class="prod">
+  <div class="wrap">
+    <div class="gal rv">
+      <div class="gal-main">
+        <img id="mainImg" src="img/knife.jpg" alt="سكينة SMOOTHCUT">
+        <span class="badge" id="saveBadge"></span>
+      </div>
+      <div class="thumbs" id="thumbs">
+        <button class="on" data-pos="50% 50%" data-zoom="1"><img src="img/knife.jpg" alt="" style="transform-origin:50% 50%;transform:scale(1)"></button>
+        <button data-pos="88% 22%" data-zoom="2.4"><img src="img/knife.jpg" alt="" style="transform-origin:88% 22%;transform:scale(2.4)"></button>
+        <button data-pos="8% 88%" data-zoom="2.4"><img src="img/knife.jpg" alt="" style="transform-origin:8% 88%;transform:scale(2.4)"></button>
+        <button data-pos="40% 55%" data-zoom="1.8"><img src="img/knife.jpg" alt="" style="transform-origin:40% 55%;transform:scale(1.8)"></button>
+      </div>
+    </div>
+
+    <div class="info rv">
+      <div class="chips">
+        <span class="chip"><span class="dot"></span><span><span id="viewers">12</span> شخص يتفرجون هسه</span></span>
+        <span class="chip hot">🔥 عليها طلب عالي</span>
+      </div>
+      <h1 id="pName"></h1>
+      <p class="tag" id="pTag"></p>
+      <div class="stars"><span class="s">★★★★★</span><b id="pRating"></b><span id="pReviews"></span></div>
+
+      <div class="price">
+        <div class="price-row">
+          <span class="now"><span id="pNow"></span> <small>د.ع</small></span>
+          <span class="old" id="pOld"></span>
+          <span class="save" id="pSave"></span>
+        </div>
+        <div class="stock">
+          <div class="stock-t"><span>متبقي <b id="pStock"></b> قطع فقط</span><span style="color:var(--dim);font-weight:500">الكمية محدودة</span></div>
+          <div class="bar"><i id="pBar"></i></div>
+        </div>
+        <div class="deliv">🚚 <span id="pDeliv"></span></div>
+        <a class="btn btn-main" href="#order">احجز الآن</a>
+      </div>
+
+      <ul class="feats">
+        <li>نصل فولاذ مقاوم للصدأ، يقطع اللحم والخضرة بدون ضغط</li>
+        <li>حدّة تدوم، ما تحتاج سن كل أسبوع</li>
+        <li>مقبض متوازن ما يزلق حتى لو إيدك مبلولة</li>
+        <li>تجي بعلبة هدية جاهزة</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="wrap"><div class="slash"></div></div>
+
+<!-- ================= CHEFS ================= -->
+<section id="chefs">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div class="eyebrow">بمطابخ المحترفين</div>
+      <h2>شيفات يثقون بلاريما<br>ويستخدمون SMOOTHCUT</h2>
+      <p class="note">أسماء وصور تجريبية، تنبدل بالشيفات الحقيقيين</p>
+    </div>
+    <div class="chefs rv" id="chefList"></div>
+  </div>
+</section>
+
+<!-- ================= SPECS ================= -->
+<section id="specs" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div class="eyebrow">المواصفات</div>
+      <h2>كل تفصيلة محسوبة</h2>
+      <p class="note">مواصفات تجريبية لحد ما توصل الرسمية</p>
+    </div>
+    <div class="specs rv">
+      <div class="row"><span class="k">طول النصل</span><span class="v">20 سم</span></div>
+      <div class="row"><span class="k">نوع الفولاذ</span><span class="v">ستانلس ستيل عالي الكربون</span></div>
+      <div class="row"><span class="k">الصلابة</span><span class="v en">56 HRC</span></div>
+      <div class="row"><span class="k">المقبض</span><span class="v">مقبض أسود مطفي ومسامير ستيل</span></div>
+      <div class="row"><span class="k">الوزن</span><span class="v">210 غرام</span></div>
+      <div class="row"><span class="k">ويا العلبة</span><span class="v">سكينة + غطاء نصل + علبة هدية</span></div>
+    </div>
+    <div class="why rv">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21L14 10"/><path d="M14 10l6-6 1 4-5 5z"/></svg>
+        <b>قطع ناعم</b><span>شرايح متساوية من أول ضربة.</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <b>تتحمل الشغل اليومي</b><span>للبيت وللمطبخ المحترف.</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M7.5 8C6 8 5 7 5 5.5S6.5 3 8 4l4 4 4-4c1.5-1 3 0 3 1.5S18 8 16.5 8"/></svg>
+        <b>هدية مرتبة</b><span>تجي بعلبتها، جاهزة تنطي.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ORDER ================= -->
+<section id="order">
+  <div class="wrap">
+    <div class="sec-h rv" style="text-align:center">
+      <h2>احجز سكينتك هسه</h2>
+      <p style="color:var(--mut);margin-top:4px">املأ معلوماتك ونتصل بيك نأكد الطلب</p>
+    </div>
+
+    <form class="form rv" id="orderForm" novalidate>
+      <div id="formBody">
+        <div class="field" data-f="name">
+          <label for="fName">الاسم</label>
+          <input id="fName" name="name" autocomplete="name" placeholder="اسمك الكامل">
+          <div class="msg">اكتب اسمك</div>
+        </div>
+        <div class="field" data-f="phone">
+          <label for="fPhone">رقم الهاتف</label>
+          <input id="fPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXXX" dir="ltr" style="text-align:right">
+          <div class="msg">اكتب رقم عراقي صحيح يبدي بـ 07 (11 رقم)</div>
+        </div>
+        <div class="field" data-f="gov">
+          <label for="fGov">المحافظة</label>
+          <select id="fGov" name="gov"><option value="">اختار المحافظة</option></select>
+          <div class="msg">اختار المحافظة</div>
+        </div>
+        <div class="field" data-f="addr">
+          <label for="fAddr">العنوان</label>
+          <textarea id="fAddr" name="addr" placeholder="المنطقة، الشارع، أقرب نقطة دالة"></textarea>
+          <div class="msg">اكتب عنوانك</div>
+        </div>
+
+        <div class="qty-row">
+          <span style="font-weight:600;font-size:14px">الكمية</span>
+          <div class="qty">
+            <button type="button" id="qPlus" aria-label="زيادة">+</button>
+            <output id="qVal">1</output>
+            <button type="button" id="qMinus" aria-label="نقصان">−</button>
+          </div>
+        </div>
+        <div class="total"><span style="color:var(--mut)">المجموع</span><b><span id="tVal"></span> د.ع</b></div>
+
+        <button class="btn btn-main" type="submit">احجز الآن</button>
+        <div class="assure"><span>✓ الدفع عند الاستلام</span><span>✓ نتصل بيك قبل الإرسال</span></div>
+      </div>
+
+      <div class="done" id="done">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2 style="font-size:24px">وصل طلبك</h2>
+        <p style="color:var(--mut);margin-top:6px">نتصل بيك خلال وقت قصير حتى نأكد الطلب والتوصيل.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section style="padding-top:0">
+  <div class="wrap" style="max-width:720px">
+    <div class="sec-h rv"><div class="eyebrow">أسئلة</div><h2>قبل لا تطلب</h2></div>
+    <details class="rv"><summary>شلون أدفع؟</summary><p>الدفع نقداً عند الاستلام، تفحص السكينة وبعدين تدفع.</p></details>
+    <details class="rv"><summary>كم يوم ياخذ التوصيل؟</summary><p>بغداد عادةً خلال يوم إلى يومين، وباقي المحافظات من يومين لثلاثة.</p></details>
+    <details class="rv"><summary>تصلح للبيت لو بس للمطاعم؟</summary><p>للثنين. مصممة للشغل اليومي، بالبيت وبالمطبخ المحترف.</p></details>
+    <details class="rv"><summary>شلون أحافظ عليها؟</summary><p>اغسلها بالإيد ونشفها مباشرة، وخليها بغطاها. لا تحطها بغسالة الصحون.</p></details>
+  </div>
+</section>
+
+<footer>
+  <img src="img/logo-white.png" alt="SMOOTHCUT by LAREMA">
+  <div>© LAREMA · SMOOTHCUT</div>
+</footer>
+
+<a class="fab js-wa" href="#" target="_blank" rel="noopener" aria-label="تواصل واتساب">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
+  للاستفسار
+</a>
+
+<div class="buybar" id="buybar">
+  <div class="p"><b><span class="js-now"></span> د.ع</b><span>متبقي <span class="js-stock"></span> قطع</span></div>
+  <a class="btn btn-main" href="#order">احجز الآن</a>
+</div>
+
+<script>
+(() => {
+  const C = CONFIG;
+  const fmt = n => Number(n).toLocaleString("en-US");
+  const $ = s => document.querySelector(s);
+
+  // fill product
+  $("#pName").textContent = C.productName;
+  $("#pTag").textContent = C.tagline;
+  $("#pRating").textContent = C.rating.toFixed(1);
+  $("#pReviews").textContent = C.reviewsCount > 0 ? `(${fmt(C.reviewsCount)} تقييم)` : "";
+  $("#pNow").textContent = fmt(C.price);
+  document.querySelectorAll(".js-now").forEach(e => e.textContent = fmt(C.price));
+  if (C.oldPrice > C.price) {
+    const pct = Math.round((1 - C.price / C.oldPrice) * 100);
+    $("#pOld").textContent = fmt(C.oldPrice) + " د.ع";
+    $("#pSave").textContent = `توفّر ${fmt(C.oldPrice - C.price)} د.ع`;
+    $("#saveBadge").textContent = `خصم ${pct}%`;
+  } else { $("#saveBadge").remove(); $("#pSave").remove(); }
+  $("#pStock").textContent = C.stockLeft;
+  document.querySelectorAll(".js-stock").forEach(e => e.textContent = C.stockLeft);
+  $("#pBar").style.width = Math.max(6, Math.min(100, C.stockLeft / C.stockTotal * 100)) + "%";
+  $("#pDeliv").textContent = C.delivery;
+
+  // whatsapp inquiry links
+  const waBase = `https://wa.me/${C.whatsapp}?text=`;
+  document.querySelectorAll(".js-wa").forEach(a =>
+    a.href = waBase + encodeURIComponent(`هلا، عندي استفسار عن ${C.productName}`));
+
+  // viewers: random walk between min and max (never above 30)
+  const vMin = Math.max(1, C.viewersMin), vMax = Math.min(30, Math.max(vMin, C.viewersMax));
+  let v = vMin + Math.floor(Math.random() * (vMax - vMin + 1));
+  const vEl = $("#viewers"); vEl.textContent = v;
+  (function tick(){
+    setTimeout(() => {
+      const step = (Math.random() < .5 ? -1 : 1) * (1 + Math.floor(Math.random() * 2));
+      v = Math.min(vMax, Math.max(vMin, v + step));
+      vEl.style.opacity = 0;
+      setTimeout(() => { vEl.textContent = v; vEl.style.opacity = 1; }, 250);
+      tick();
+    }, 3500 + Math.random() * 3500);
+  })();
+
+  // gallery
+  const main = $("#mainImg");
+  document.querySelectorAll("#thumbs button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#thumbs button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    main.style.transformOrigin = b.dataset.pos;
+    main.style.transform = `scale(${b.dataset.zoom})`;
+  }));
+
+  // chefs (demo)
+  const chefs = [
+    ["أحمد الرديني", "شيف تنفيذي", "أول سكينة أستخدمها وما ترجعني للمسن كل يوم."],
+    ["سارة كمال", "شيف حلويات", "خفيفة بالإيد، وأقطع بيها ساعات بدون تعب."],
+    ["علي حسن", "شيف مشويات", "تقطع اللحم شرايح نظيفة من أول ضربة."],
+    ["مصطفى جاسم", "صاحب مطعم", "صارت السكينة الأساسية بمطبخنا."],
+    ["زينب علاء", "مدربة طبخ", "أنصح بيها طلابي، حادة وآمنة بالمسكة."]
+  ];
+  $("#chefList").innerHTML = chefs.map(([n, r, q]) => `
+    <div class="chef">
+      <div class="av">${n.split(" ").map(w => w.replace(/^ال/, "")[0]).join(" ")}</div>
+      <h3>${n}</h3><div class="role">${r}</div>
+      <q>${q}</q>
+      <div class="ph">مكان صورة الشيف</div>
+    </div>`).join("");
+
+  // governorates
+  const govs = ["بغداد","البصرة","نينوى","أربيل","النجف","كربلاء","السليمانية","دهوك","كركوك","بابل","الأنبار","ديالى","ذي قار","ميسان","واسط","صلاح الدين","القادسية","المثنى","حلبجة"];
+  $("#fGov").innerHTML += govs.map(g => `<option>${g}</option>`).join("");
+
+  // qty + total
+  let q = 1;
+  const upd = () => { $("#qVal").textContent = q; $("#tVal").textContent = fmt(q * C.price); };
+  $("#qPlus").onclick = () => { if (q < Math.min(C.maxQty, C.stockLeft)) { q++; upd(); } };
+  $("#qMinus").onclick = () => { if (q > 1) { q--; upd(); } };
+  upd();
+
+  // phone normalise (accept Arabic digits)
+  const normPhone = s => s.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, "").replace(/^964/, "0");
+
+  // submit → WhatsApp order message
+  $("#orderForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = {
+      name: $("#fName").value.trim(),
+      phone: normPhone($("#fPhone").value),
+      gov: $("#fGov").value,
+      addr: $("#fAddr").value.trim()
+    };
+    const ok = {
+      name: f.name.length >= 2,
+      phone: /^07\d{9}$/.test(f.phone),
+      gov: !!f.gov,
+      addr: f.addr.length >= 4
+    };
+    let first = null;
+    document.querySelectorAll(".field").forEach(el => {
+      const bad = !ok[el.dataset.f];
+      el.classList.toggle("err", bad);
+      if (bad && !first) first = el;
+    });
+    if (first) { first.querySelector("input,select,textarea").focus(); return; }
+
+    const msg = [
+      "🔪 طلب جديد · SMOOTHCUT",
+      `المنتج: ${C.productName}`,
+      `الكمية: ${q}`,
+      `المجموع: ${fmt(q * C.price)} د.ع`,
+      "",
+      `الاسم: ${f.name}`,
+      `الرقم: ${f.phone}`,
+      `المحافظة: ${f.gov}`,
+      `العنوان: ${f.addr}`
+    ].join("\n");
+    window.open(waBase + encodeURIComponent(msg), "_blank");
+    $("#formBody").style.display = "none";
+    $("#done").classList.add("show");
+  });
+  document.querySelectorAll(".field input,.field select,.field textarea").forEach(i =>
+    i.addEventListener("input", () => i.closest(".field").classList.remove("err")));
+
+  // sticky buy bar: show after hero price, hide when order form visible
+  const bar = $("#buybar"), priceBox = document.querySelector(".price"), order = $("#order");
+  let pastPrice = false, atOrder = false;
+  const sync = () => bar.classList.toggle("show", pastPrice && !atOrder);
+  new IntersectionObserver(([en]) => { pastPrice = !en.isIntersecting && en.boundingClientRect.top < 0; sync(); }).observe(priceBox);
+  new IntersectionObserver(([en]) => { atOrder = en.isIntersecting; sync(); }, { threshold: .15 }).observe(order);
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12 });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
