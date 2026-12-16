@@ -315,7 +315,7 @@ h2{font-size:22px;font-weight:700}
         ${txt("product.tagline", "الجملة تحت الاسم")}
         <div class="grid2">${txt("product.price", "السعر الحالي (د.ع)", { num: 1, min: 0 })}${txt("product.oldPrice", "السعر قبل الخصم (د.ع)", { num: 1, min: 0, help: "خليه 0 إذا ماكو خصم" })}</div>
         <div class="grid2">${txt("product.rating", "التقييم (من 5)", { num: 1, min: 1, max: 5, step: "0.1" })}${txt("product.reviewsCount", "عدد التقييمات", { num: 1, min: 0, help: "0 = ما ينعرض" })}</div>
-        ${txt("product.delivery", "سطر التوصيل")}
+        <div class="grid2">${txt("product.deliveryFee", "سعر التوصيل (د.ع)", { num: 1, min: 0, help: "ينضاف للمجموع. خليه 0 إذا مجاني" })}${txt("product.delivery", "سطر التوصيل")}</div>
         ${txt("product.maxQty", "أكثر كمية بالطلب الواحد", { num: 1, min: 1 })}
       </div>
       <div class="card"><h3>المميزات تحت السعر</h3>

@@ -40,7 +40,7 @@ header .logo{height:30px;width:auto}
 .gal-main{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:1/1;border:1px solid var(--line)}
 .gal-main img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
 .gal-main .badge{position:absolute;top:14px;right:14px;background:var(--hot);color:#fff;font-weight:700;font-size:13px;padding:5px 11px;border-radius:999px}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.thumbs{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:8px;margin-top:10px}
 .thumbs button{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:#000;cursor:pointer;padding:0}
 .thumbs button.on{border-color:#e4e4e7}
 .thumbs img{width:100%;height:100%;object-fit:cover}
@@ -271,6 +271,7 @@ footer img{height:26px;margin:0 auto 12px;opacity:.85}
             <button type="button" id="qMinus" aria-label="نقصان">−</button>
           </div>
         </div>
+        <div class="sub" id="subLine" style="display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:8px"><span>التوصيل</span><span id="feeVal"></span></div>
         <div class="total"><span style="color:var(--mut)">المجموع</span><b><span id="tVal"></span> د.ع</b></div>
 
         <button class="btn btn-main" type="submit" id="submitBtn">احجز الآن</button>
@@ -322,6 +323,7 @@ footer img{height:26px;margin:0 auto 12px;opacity:.85}
   const imgs = (P.images || []).filter(Boolean);
   const main = $("#mainImg");
   main.src = imgs[0] || ""; main.alt = P.name;
+  $("#thumbs").style.setProperty("--n", Math.min(6, Math.max(4, imgs.length)));
   $("#thumbs").innerHTML = imgs.length > 1 ? imgs.map((src, i) =>
     `<button class="${i ? "" : "on"}" data-i="${i}"><img src="${esc(src)}" alt=""></button>`).join("") : "";
   $("#thumbs").addEventListener("click", e => {
@@ -395,7 +397,9 @@ footer img{height:26px;margin:0 auto 12px;opacity:.85}
   $("#qtyRow").hidden = !D.form.askQty;
   $("#fGov").innerHTML += SC.GOVS.map(g => `<option>${g}</option>`).join("");
   let q = 1;
-  const upd = () => { $("#qVal").textContent = q; $("#tVal").textContent = fmt(q * P.price); };
+  const fee = Math.max(0, Number(P.deliveryFee) || 0), tot = () => q * P.price + fee;
+  $("#subLine").hidden = !fee; $("#feeVal").textContent = fmt(fee) + " د.ع";
+  const upd = () => { $("#qVal").textContent = q; $("#tVal").textContent = fmt(tot()); };
   $("#qPlus").onclick = () => { if (q < Math.min(P.maxQty, P.stockLeft)) { q++; upd(); } };
   $("#qMinus").onclick = () => { if (q > 1) { q--; upd(); } };
   upd();
@@ -409,12 +413,12 @@ footer img{height:26px;margin:0 auto 12px;opacity:.85}
     document.querySelectorAll(".field").forEach(el => { const bad = !ok[el.dataset.f]; el.classList.toggle("err", bad); if (bad && !first) first = el; });
     if (first) { first.querySelector("input,select,textarea").focus(); return; }
 
-    const order = SC.addOrder({ ...f, qty: q, total: q * P.price, product: P.name });
+    const order = SC.addOrder({ ...f, qty: q, fee, total: tot(), product: P.name });
     // stock goes down with every order
     const live = SC.load(); live.product.stockLeft = Math.max(0, live.product.stockLeft - q); SC.save(live);
 
     if (D.contact.sendToWhatsapp) {
-      const msg = [`🔪 طلب جديد ${order.id} · SMOOTHCUT`, `المنتج: ${P.name}`, `الكمية: ${q}`, `المجموع: ${fmt(q * P.price)} د.ع`, "",
+      const msg = [`🔪 طلب جديد ${order.id} · SMOOTHCUT`, `المنتج: ${P.name}`, `الكمية: ${q}`, fee ? `التوصيل: ${fmt(fee)} د.ع` : "", `المجموع: ${fmt(tot())} د.ع`, "",
         `الاسم: ${f.name}`, `الرقم: ${f.phone}`, f.gov ? `المحافظة: ${f.gov}` : "", `العنوان: ${f.addr}`].filter(Boolean).join("\n");
       window.open(waBase + encodeURIComponent(msg), "_blank");
     }
