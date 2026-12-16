@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هيرو ١ · القطعة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="knife-h.webp">
+<style>
+:root{--bg:#09090a;--tx:#f4f4f5;--mut:#8b8b93;--line:#26262b;--steel:#cfd3d8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--tx);font-family:Alexandria,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+/* faint grid + vignette, static */
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:
+    radial-gradient(120% 70% at 50% 46%,transparent 30%,var(--bg) 78%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 72px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 72px)}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;position:relative;z-index:5}
+header img{height:30px}
+.wa{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px}
+.wa svg{width:17px;height:17px;fill:#25d366}
+
+.stage{flex:1;display:grid;place-items:center;position:relative;padding:0 0 10px;overflow:hidden}
+/* everything inside .cut is sized in em, so the word, the gap and the knife scale together */
+.cut{position:relative;font-size:clamp(92px,25vw,250px);width:100%;height:1.9em;display:grid;place-items:center}
+.word{font-weight:900;font-size:1em;line-height:1.35;white-space:nowrap;user-select:none;
+  background:linear-gradient(180deg,#ffffff 0%,#dfe2e6 50%,#8f949b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.half{position:absolute;inset:0;display:grid;place-items:center}
+.half .word{will-change:transform}
+.half.a{clip-path:polygon(0 0,100% 0,100% 55%,0 60%)}
+.half.b{clip-path:polygon(0 60%,100% 55%,100% 100%,0 100%)}
+.slash{position:absolute;left:-5%;right:-5%;top:57.5%;height:2px;transform:rotate(-2.6deg) scaleX(0);transform-origin:100% 50%;
+  background:linear-gradient(90deg,transparent,#fff 25%,#fff 75%,transparent);box-shadow:0 0 16px 2px rgba(255,255,255,.6);opacity:0}
+.knife{position:absolute;left:50%;top:57.5%;width:3.05em;max-width:94vw;transform:translate(-50%,-50%) rotate(-2.6deg);pointer-events:none}
+.knife .k{position:relative;transform:translateX(115%);opacity:0;will-change:transform}
+.knife img{display:block;width:100%;height:auto;filter:drop-shadow(0 .12em .1em rgba(0,0,0,.7))}
+.knife .sheen{position:absolute;inset:0;-webkit-mask:url(knife-h.webp) center/100% 100% no-repeat;mask:url(knife-h.webp) center/100% 100% no-repeat;overflow:hidden}
+.knife .sheen::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);mix-blend-mode:overlay;animation:sheen 4.8s 3.2s ease-in-out infinite}
+
+.info{position:relative;z-index:4;text-align:center;padding:0 22px 34px;display:grid;justify-items:center;gap:14px}
+.info .sub{color:var(--mut);font-size:clamp(14px,3.6vw,17px);font-weight:300;max-width:34ch;line-height:1.8}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.price{font-weight:800;font-size:clamp(24px,6vw,30px)}
+.price small{font-size:.5em;font-weight:400;color:var(--mut)}
+.cta{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#09090a;font-weight:800;font-size:17px;padding:16px 34px;border-radius:16px;
+  box-shadow:0 0 0 0 rgba(255,255,255,.35);animation:pulse 2.8s 4s infinite}
+.cta svg{width:18px;height:18px;transform:scaleX(-1)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{font-size:12px;color:#c9c9cf;border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:rgba(255,255,255,.02)}
+.chip b{color:#fff;font-weight:600}
+.fade{opacity:0;transform:translateY(14px)}
+
+/* ---------- choreography (transform/opacity only) ---------- */
+.go .slash{animation:slash .55s .45s cubic-bezier(.7,0,.2,1) forwards}
+.go .half.a .word{animation:upA 1s 1s cubic-bezier(.2,.8,.2,1) forwards}
+.go .half.b .word{animation:upB 1s 1s cubic-bezier(.2,.8,.2,1) forwards}
+.go .knife .k{animation:slide 1.15s 1.05s cubic-bezier(.16,.84,.24,1) forwards}
+.go .fade{animation:fade .8s forwards}
+.go .fade:nth-child(1){animation-delay:1.8s}.go .fade:nth-child(2){animation-delay:1.95s}.go .fade:nth-child(3){animation-delay:2.1s}.go .fade:nth-child(4){animation-delay:2.25s}
+@keyframes slash{0%{opacity:1;transform:rotate(-2.6deg) scaleX(0)}70%{opacity:1;transform:rotate(-2.6deg) scaleX(1)}100%{opacity:0;transform:rotate(-2.6deg) scaleX(1)}}
+@keyframes upA{to{transform:translate(-.05em,-.36em)}}
+@keyframes upB{to{transform:translate(.05em,.36em)}}
+@keyframes slide{to{transform:none;opacity:1}}
+@keyframes fade{to{opacity:1;transform:none}}
+@keyframes sheen{0%{left:-40%}55%,100%{left:120%}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}70%,100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+
+@media (min-width:900px){
+  header{padding:26px 48px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <header>
+    <img src="logo-white.png" alt="SMOOTHCUT by LAREMA">
+    <a class="wa" href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>للاستفسار</a>
+  </header>
+
+  <div class="stage">
+    <div class="cut">
+      <div class="half a" aria-hidden="true"><div class="word">ناعمة</div></div>
+      <div class="half b"><h1 class="word">ناعمة</h1></div>
+      <div class="slash"></div>
+      <div class="knife"><div class="k"><img src="knife-h.webp" alt="سكينة SMOOTHCUT" width="1600" height="223"><div class="sheen"></div></div></div>
+    </div>
+  </div>
+
+  <div class="info">
+    <p class="sub fade">من أول قطعة لآخرها. سموذ كات من لاريما، سانتوكو بفولاذ ألماني.</p>
+    <div class="row fade"><span class="price">39,000 <small>د.ع</small></span><span class="chip">التوصيل لكل المحافظات <b>5,000</b></span></div>
+    <a class="cta fade" href="#order">احجز الآن <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="chips fade"><span class="chip"><b>1.4116</b> فولاذ ألماني</span><span class="chip"><b>56</b> HRC</span><span class="chip">مفحوصة <b>LFGB</b></span></div>
+  </div>
+</section>
+<script>
+  // start once the knife image is ready so the slide never stutters on slow phones
+  const img = document.querySelector(".knife img"), go = () => requestAnimationFrame(() => document.getElementById("hero").classList.add("go"));
+  img.complete ? go() : (img.onload = img.onerror = go);
+</script>
+</body>
+</html>
